@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Love ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Alex+Brush&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(#f8d7da, #f4c2c2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,182,193,0.4), transparent 60%);
+      animation: glowMove 12s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes glowMove {
+      0% { transform: translate(-20%, -20%); }
+      50% { transform: translate(20%, 20%); }
+      100% { transform: translate(-20%, -20%); }
+    }
+
+    .card {
+      background: #efd3d3;
+      width: 85%;
+      max-width: 650px;
+      padding: 60px 40px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      display: none;
+      position: relative;
+      z-index: 5;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .card.show { animation: riseFade 1.5s ease forwards; }
+
+    @keyframes riseFade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      font-family: 'Great Vibes', cursive;
+      color: #b11226;
+      animation: heartbeat 2s infinite;
+    }
+
+    h1 { font-size: 60px; margin: 0; }
+    h2 { font-size: 50px; margin-bottom: 20px; }
+
+    @keyframes heartbeat {
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+    }
+
+    p {
+      color: #b11226;
+      font-size: 22px;
+      line-height: 1.7;
+      margin: 10px 0;
+      font-family: 'Alex Brush', cursive; /* Applied Alex Brush here */
+    }
+
+    .signature {
+      margin-top: 40px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 22px;
+    }
+
+    .open-btn {
+      padding: 18px 40px;
+      font-size: 22px;
+      border-radius: 40px;
+      border: none;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      z-index: 5;
+    }
+
+    /* Floating hearts */
+    .floating-heart {
+      position: absolute;
+      font-size: 22px;
+      opacity: 0.8;
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .float-up {
+      animation: floatUp 7s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(110vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    /* Love letter glow */
+    .heart-btn {
+      font-size: 32px;
+      cursor: pointer;
+      display: inline-block;
+      animation: glowPulse 1.5s infinite;
+    }
+
+    @keyframes glowPulse {
+      0%,100%{transform:scale(1);text-shadow:0 0 0 rgba(255,0,0,0);}
+      50%{transform:scale(1.2);text-shadow:0 0 20px rgba(255,0,0,0.9);}
+    }
+
+    #hiddenLetter {
+      display:none;
+      font-size:24px; /* Message is bigger */
+      color:#b11226;
+      min-height: 28px;
+      margin-top: 5px;
+    }
+
+    /* Balloons */
+    .balloon-cluster {
+      position: fixed;
+      top: 10px;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      animation: balloonFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes balloonFloat {
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+    }
+
+    .left-cluster { left: 10px; }
+    .right-cluster { right: 10px; }
+    .top-balloon { font-size:28px; cursor:pointer; }
+
+    .balloon-message {
+      position: fixed;
+      top: 80px;
+      max-width: 220px;
+      background: #efd3d3;
+      padding: 12px;
+      border-radius: 10px;
+      font-family:'Playfair Display';
+      color:#b11226;
+      display:none;
+      z-index:50;
+    }
+    .left-message{ left:10px;}
+    .right-message{ right:10px;}
+
+    /* Love counter */
+    .love-counter {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      font-size:16px; /* Timer is bigger */
+      color:#b11226;
+      display: none; /* Hidden until open */
+      z-index:50;
+      font-family:'Playfair Display';
+      text-align:right;
+      background:rgba(255,255,255,0.2);
+      padding:10px 15px;
+      border-radius:12px;
+    }
+
+    #timerSecret {
+      display:none;
+      font-family: 'Alex Brush', cursive;
+      font-size: 20px; /* Message is smaller */
+      margin-top:5px;
+      line-height:1.4;
+      color: #b11226;
+      /* Glow effect */
+      text-shadow: 0 0 10px rgba(177, 18, 38, 0.7);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="balloon-cluster left-cluster" id="leftBalloons">
+  <span class="top-balloon" onclick="showBalloonMessage(0,this)">🎈</span>
+  <span class="top-balloon" onclick="showBalloonMessage(1,this)">🎈</span>
+  <span class="top-balloon" onclick="showBalloonMessage(2,this)">🎈</span>
+</div>
+
+<div class="balloon-cluster right-cluster" id="rightBalloons">
+  <span class="top-balloon" onclick="showBalloonMessage(3,this)">🎈</span>
+  <span class="top-balloon" onclick="showBalloonMessage(4,this)">🎈</span>
+  <span class="top-balloon" onclick="showBalloonMessage(5,this)">🎈</span>
+</div>
+
+<div id="balloonMessage" class="balloon-message left-message"></div>
+
+<button class="open-btn" onclick="openCard()">Open Me ❤️</button>
+
+<div class="card" id="card">
+  <h1>Happy Valentine’s Day</h1>
+  <h2>My Love</h2>
+
+  <p>
+    To the one who holds the key to my heart 🔑❤️, my rock, my safe place 🫂, my home, my soulmate 🤍, my other half, my forever person 👫, I love you with every ounce of love that my heart holds 💘.
+  </p>
+
+  <p>You are the sweetest soul I've ever known. Cheers to our 2nd Valentine's Day together, and here's to forevermore ahead!!! 🎉❤️</p>
+
+  <div class="love-letter">
+    <span class="heart-btn" id="letterBtn" onclick="toggleLetter()">💌</span>
+    <p id="hiddenLetter"></p>
+  </div>
+
+  <p class="signature">With love, always, your girl</p>
+</div>
+
+<div class="love-counter" id="loveCounter">
+  <div id="counterText"></div>
+  <span onclick="toggleTimerSecret()" style="cursor:pointer;">❤️</span>
+  <div id="timerSecret">
+    For YOU, the WORLD 😩
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-love-11786.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+let typing = false;
+
+// Typewriter function
+function typeWriter(text, elementId, speed = 50) {
+  let i = 0;
+  const element = document.getElementById(elementId);
+  element.innerHTML = "";
+  typing = true;
+  
+  function type() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    } else {
+      typing = false;
+    }
+  }
+  type();
+}
+
+/* OPEN */
+function openCard() {
+  document.querySelector(".open-btn").style.display="none";
+  const card=document.getElementById("card");
+  card.style.display="block";
+  card.classList.add("show");
+
+  // Show Timer
+  document.getElementById("loveCounter").style.display="block";
+
+  // Initial Burst
+  burstHearts();
+  
+  // Continuous floating
+  startFloatingHearts();
+
+  document.getElementById("leftBalloons").style.opacity=1;
+  document.getElementById("rightBalloons").style.opacity=1;
+
+  const music=document.getElementById("music");
+  music.volume=0;
+  music.play().catch(e => console.log("Audio requires interaction"));
+  let v=0;
+  const fade=setInterval(()=>{ if(v<0.7){v+=0.02; music.volume=v;} else clearInterval(fade);},200);
+}
+
+/* Burst Hearts Outward */
+function burstHearts() {
+  for(let i=0; i<30; i++) {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = "50vw";
+    heart.style.top = "50vh";
+    document.body.appendChild(heart);
+    
+    const angle = Math.random() * Math.PI * 2;
+    const velocity = 5 + Math.random() * 10;
+    const dx = Math.cos(angle) * velocity;
+    const dy = Math.sin(angle) * velocity;
+    
+    heart.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx * 20}px, ${dy * 20}px) scale(0)`, opacity: 0 }
+    ], { duration: 2000, easing: 'ease-out' });
+    
+    setTimeout(() => heart.remove(), 2000);
+  }
+}
+
+/* Continuous Floating hearts */
+function startFloatingHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="floating-heart float-up";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(18+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+  },500);
+}
+
+/* Toggle Letter Logic (Typewriter + Close) */
+function toggleLetter(){
+  const letter = document.getElementById("hiddenLetter");
+  
+  if(letter.style.display === "block") {
+    letter.style.display = "none";
+    letter.innerHTML = "";
+  } else {
+    letter.style.display = "block";
+    typeWriter("I will love you till my last breath ❤️", "hiddenLetter", 70);
+    
+    // Sparkle burst
+    for(let i=0;i<25;i++){
+      const spark=document.createElement("div");
+      spark.innerHTML="✨";
+      spark.style.position="absolute";
+      spark.style.left="50%";
+      spark.style.top="60%";
+      spark.style.fontSize="20px";
+      spark.style.pointerEvents = "none";
+      document.body.appendChild(spark);
+      spark.animate([
+        {transform:"translate(0,0)",opacity:1},
+        {transform:`translate(${Math.random()*400-200}px,${Math.random()*400-200}px)`,opacity:0}
+      ],{duration:800});
+      setTimeout(()=>spark.remove(),800);
+    }
+  }
+}
+
+/* Balloon messages + typewriter */
+const balloonMessages=[
+  "You are my favourite ❤️",
+  "I would choose you a million times over without a doubt ❤️",
+  "You are the best thing that has ever happened to me ❤️",
+  "That sweet smile of yours is the most heartwarming ❤️",
+  "Forever and For Always, My Baby ❤️",
+  "You're my end and every beginning ❤️"
+];
+
+function showBalloonMessage(index,el){
+  if(typing) return;
+  const box=document.getElementById("balloonMessage");
+  
+  el.innerHTML="💥";
+  box.style.display="block";
+  if(index<3){box.className="balloon-message left-message";}
+  else{box.className="balloon-message right-message";}
+  
+  typeWriter(balloonMessages[index], "balloonMessage", 40);
+  
+  setTimeout(() => { 
+    box.style.display="none"; 
+    el.innerHTML="🎈";
+  }, 4000);
+}
+
+/* Love counter LIVE - Updated format */
+function updateLoveCounterLive(){
+  const start=new Date("2024-10-08T00:00:00");
+  const now=new Date();
+  let diff=now-start;
+
+  const years=Math.floor(diff/(1000*60*60*24*365));
+  diff-=years*(1000*60*60*24*365);
+
+  const weeks=Math.floor(diff/(1000*60*60*24*7));
+  diff-=weeks*(1000*60*60*24*7);
+
+  const days=Math.floor(diff/(1000*60*60*24));
+  diff-=days*(1000*60*60*24);
+
+  const hours=Math.floor(diff/(1000*60*60));
+
+  // Updated string format
+  document.getElementById("counterText").innerHTML=
+  `${years}y • ${weeks}w • ${days}d • ${hours}h ❤️`;
+}
+setInterval(updateLoveCounterLive,1000);
+updateLoveCounterLive();
+
+/* Timer hidden message */
+function toggleTimerSecret(){
+  const secret=document.getElementById("timerSecret");
+  secret.style.display=secret.style.display==="block"?"none":"block";
+}
+</script>
+</body>
+</html>
